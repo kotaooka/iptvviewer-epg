@@ -12,3 +12,9 @@ https://github.com/kotaooka/iptvviewer-epg/releases/download/epg/guide.xml.gz
 ```
 
 国や日数を変えて今すぐ作り直すときは Actions → Update EPG → Run workflow で入力する。定期実行の国は `.github/workflows/epg.yml` の `COUNTRIES` の既定値で変える。
+
+## ライセンス
+
+このリポジトリのコード（`scripts/`・`.github/workflows/`）は [MIT License](LICENSE)。
+
+Release で配る `guide.xml.gz` の番組情報は各取得元サイトのもので、MIT License の対象外。権利は各取得元にあり、利用は各取得元の規約に従う。取得ツールは [iptv-org/epg](https://github.com/iptv-org/epg)（Unlicense）を実行時に取得して使っており、このリポジトリには含まない。
