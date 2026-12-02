@@ -7,6 +7,18 @@ IPTV Viewer 用の番組表（XMLTV）を毎日作って配るリポジトリ。
 - 取得元サイトが失敗した局は、別の取得元に切り替えて最大 4 回まで取り直す。
 - 結果は Release `epg` に `guide.xml.gz` として置く。
 
+```mermaid
+flowchart LR
+  T["GitHub Actions<br/>毎日 03:17 JST<br/>（手動実行も可）"] --> L["対象局を選ぶ<br/>iptv-org のプレイリストのうち<br/>指定した国で取得元がある局"]
+  L --> G["iptv-org/epg の<br/>取得ツールを用意"]
+  G --> F["番組表を<br/>取得元サイトから取る"]
+  F --> Q{"取れなかった局が<br/>あるか"}
+  Q -- "ある（4回目まで）" --> R["その局を別の<br/>取得元に切り替える"] --> F
+  Q -- "ない／4回終えた" --> M["結果をまとめて<br/>guide.xml.gz（XMLTV）"]
+  M --> RL["Release「epg」に置く"]
+  RL --> V["IPTV Viewer が<br/>URL から読む"]
+```
+
 ```
 https://github.com/kotaooka/iptvviewer-epg/releases/download/epg/guide.xml.gz
 ```
