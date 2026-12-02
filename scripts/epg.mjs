@@ -139,6 +139,20 @@ async function next(statePath, guidePath, outPath, label) {
   console.log(`remaining=${n}`)
 }
 
+const PROGRAMME_KEEP = ['title', 'sub-title', 'category', 'episode-num']
+const CHANNEL_KEEP = ['display-name']
+
+function slim(block, tag, keep) {
+  const open = new RegExp(`^<${tag}\\b[^>]*>`).exec(block)?.[0]
+  if (!open || open.endsWith('/>')) return block
+  const inner = block.slice(open.length).replace(new RegExp(`</${tag}>\\s*$`), '')
+  const kids = []
+  for (const m of inner.matchAll(/<([a-z][\w-]*)\b[^>]*?(?:\/>|>[\s\S]*?<\/\1>)/g)) {
+    if (keep.includes(m[1])) kids.push(m[0])
+  }
+  return `${open}${kids.join('')}</${tag}>`
+}
+
 async function merge(outPath, inputs) {
   const channelBlocks = new Map()
   const programmes = []
@@ -148,14 +162,14 @@ async function merge(outPath, inputs) {
     try { xml = await readFile(path, 'utf8') } catch { continue }
     for (const m of xml.matchAll(/<channel\b([^>]*?)(?:\/>|>[\s\S]*?<\/channel>)/g)) {
       const id = /\bid="([^"]+)"/.exec(m[1])?.[1]
-      if (id && !channelBlocks.has(id)) channelBlocks.set(id, m[0])
+      if (id && !channelBlocks.has(id)) channelBlocks.set(id, slim(m[0], 'channel', CHANNEL_KEEP))
     }
     for (const m of xml.matchAll(/<programme\b([^>]*?)(\/>|>[\s\S]*?<\/programme>)/g)) {
       if (m[2] === '/>') continue
       const id = /\bchannel="([^"]+)"/.exec(m[1])?.[1]
       if (!id) continue
       if (!owner.has(id)) owner.set(id, i)
-      if (owner.get(id) === i) programmes.push(m[0])
+      if (owner.get(id) === i) programmes.push(slim(m[0], 'programme', PROGRAMME_KEEP))
     }
   }
   const used = new Set(owner.keys())
