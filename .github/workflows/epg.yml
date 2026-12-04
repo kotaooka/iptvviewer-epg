@@ -35,16 +35,19 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Build channel list
-        run: |
-          mkdir -p out
-          node scripts/epg.mjs init out/state.json out/pass1.xml
+      - name: Test scripts
+        run: node --test scripts/*.test.mjs
 
       - name: Fetch iptv-org/epg
         run: |
           git clone --depth 1 -b master https://github.com/iptv-org/epg.git epg
           cd epg
           npm install --no-audit --no-fund
+
+      - name: Build channel list
+        run: |
+          mkdir -p out
+          SITES=epg/sites node scripts/epg.mjs init out/state.json out/pass1.xml
 
       - name: Grab guide (with fallback sources)
         run: |
