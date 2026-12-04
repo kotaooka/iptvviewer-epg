@@ -1,7 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises'
+import { loadSiteChannels, extraCandidates } from './sites.mjs'
 
 const PLAYLIST = process.env.PLAYLIST || 'https://iptv-org.github.io/iptv/index.m3u'
 const GUIDES = process.env.GUIDES || 'https://iptv-org.github.io/api/guides.json'
+const SITES = process.env.SITES || ''
 const COUNTRIES = (process.env.COUNTRIES || 'jp,us,uk,kr,cn,hk,at,au,fr,ch,il').toLowerCase().split(',').map(s => s.trim()).filter(Boolean)
 
 async function load(src) {
@@ -79,6 +81,7 @@ async function init(statePath, outPath) {
     if (!byChannel.has(g.channel)) byChannel.set(g.channel, [])
     byChannel.get(g.channel).push(g)
   }
+  const siteIndex = SITES ? await loadSiteChannels(SITES) : new Map()
   const ids = [...new Set([...m3u.matchAll(/tvg-id="([^"]+)"/g)].map(m => m[1]))].sort()
   const channels = {}
   for (const id of ids) {
@@ -88,7 +91,7 @@ async function init(statePath, outPath) {
     const same = all.filter(g => (g.feed || '') === feed)
     const rest = all.filter(g => (g.feed || '') !== feed)
     const seen = new Set()
-    const candidates = [...same, ...rest].filter(g => {
+    const candidates = [...same, ...rest, ...extraCandidates(id, siteIndex)].filter(g => {
       const key = `${g.site}|${g.site_id}`
       if (seen.has(key)) return false
       seen.add(key)
