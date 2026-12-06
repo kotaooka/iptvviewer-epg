@@ -1,6 +1,21 @@
-# iptvviewer-epg
+<div align="center">
 
-IPTV Viewer 用の番組表（XMLTV）を毎日作って配るリポジトリ。
+<h1>iptvviewer-epg</h1>
+
+<p><b>IPTV Viewer 用の番組表（XMLTV）を毎日作って配るリポジトリ。</b></p>
+
+<p>
+<a href="https://github.com/kotaooka/iptvviewer-epg/releases/download/epg/guide.xml.gz"><b>番組表（guide.xml.gz）</b></a> ·
+<a href="https://github.com/kotaooka/iptvviewer-epg/releases/tag/epg"><b>Release「epg」</b></a>
+</p>
+
+<p>
+<a href="https://github.com/kotaooka/iptvviewer-epg/actions/workflows/epg.yml"><img src="https://img.shields.io/github/actions/workflow/status/kotaooka/iptvviewer-epg/epg.yml?branch=main&style=flat&label=Update EPG" alt="Update EPG"></a>
+<img src="https://img.shields.io/badge/format-XMLTV-5B6EE1?style=flat" alt="format XMLTV">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/kotaooka/iptvviewer-epg?style=flat&color=5B6EE1" alt="License"></a>
+</p>
+
+</div>
 
 - [iptv-org/epg](https://github.com/iptv-org/epg) の取得ツールを GitHub Actions で毎日 03:17 JST に実行する。
 - 対象は iptv-org のプレイリストに載っている局のうち、指定した国（既定：日本・アメリカ・イギリス・韓国・中国・香港・オーストリア・オーストラリア・フランス・スイス・イスラエル）で番組表の取得元がある局。
